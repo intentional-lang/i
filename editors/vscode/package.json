@@ -2,7 +2,7 @@
   "name": "i-language",
   "displayName": "i, the intentional language",
   "description": "Write what your product does in .i files, click Compile, and an agent of any harness and any model changes the code to match.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "intentional-lang",
   "license": "MIT",
   "icon": "images/icon.png",

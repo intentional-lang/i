@@ -1,7 +1,7 @@
 {
   "name": "i-compiler",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "The compiler of the i language: edit .i files, compile, and an agent of any harness and any model implements the change.",
   "type": "module",
   "bin": {

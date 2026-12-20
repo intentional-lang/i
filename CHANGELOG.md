@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1, 2026-12-21
+
+- A question answered in its object file no longer stays in `i/open.i` once the compile settles it. `i/open.i` keeps only the answers typed in it, and shows the others as a note.
+- The `i` command installs from npm: `npm install -g intentional-lang`.
+- `ROADMAP.md` lists what comes next.
+
 ## 0.1.0, 2026-12-20
 
 The first public version.
