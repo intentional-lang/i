@@ -1,6 +1,6 @@
 # i
 
-i, short for intentional, is a very very low level programming language (VVLLPL). It describes what a product does and why, in lines that people and LLMs both read.
+i, short for intentional, is a very very high level programming language (VVHLPL). It describes what a product does and why, in lines that people and LLMs both read.
 
 <!-- i:lock-screen -->
 <picture>

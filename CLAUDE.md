@@ -1,6 +1,6 @@
 # i
 
-i is a VVLLPL, a very very low level programming language. This repository holds the language.
+i is a VVHLPL, a very very high level programming language. This repository holds the language.
 
 ## What i is
 
