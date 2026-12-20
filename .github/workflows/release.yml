@@ -1,0 +1,35 @@
+# Releases the `i` command to npm as `intentional-lang` when a v* tag is pushed. The compiler's
+# tests run first. npm trusted publishing authenticates the publish job with its GitHub OIDC
+# token, so no npm token is stored: the package's settings on npmjs.com name this repository
+# and this workflow. The package carries provenance, since the repository is public.
+name: release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test test/
+        working-directory: compiler
+  publish:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - name: npm with trusted publishing
+        run: npm install -g npm@latest
+      - run: packaging/npm/publish.sh --provenance

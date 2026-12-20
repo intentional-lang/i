@@ -40,7 +40,7 @@ An LLM writes most of the code now. The prompt that asked for a feature gets los
 ## Compile
 
 ```sh
-npm install -g ./compiler
+npm install -g intentional-lang
 i init              # in your project: makes i/ and installs the hooks
 i sync --all        # an agent describes the code that exists
 i compile           # after you edit .i files
@@ -57,3 +57,4 @@ The compiler runs any harness with any model: `i compile --harness kimi --model 
 - `spec/organisation.md` defines where `.i` files live, following Lost and Lucky (ICM).
 - `spec/compiler.md` defines the compiler and its commands.
 - `docs/colours.md` explains the colour system, and `editors/` holds the grammar and the VS Code extension.
+- `ROADMAP.md` lists what comes next.

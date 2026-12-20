@@ -5,3 +5,4 @@ editors/vscode/spec/
 .DS_Store
 *.vsix
 editors/vscode/docs/
+packaging/npm/dist/
