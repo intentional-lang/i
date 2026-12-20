@@ -1,0 +1,17 @@
+{
+  "description": "The colour system of i. Each role maps TextMate scopes to one colour per theme. editors/build.mjs turns this file into the VS Code defaults and the preview themes.",
+  "roles": [
+    { "role": "structure keyword", "scopes": ["keyword.declaration.object.structure.i", "keyword.declaration.behaviour.structure.i", "keyword.other.is.structure.i", "keyword.other.uses.structure.i"], "dark": "#6CB6FF", "light": "#0550AE", "style": "bold" },
+    { "role": "name", "scopes": ["entity.name.type.object.i", "entity.name.function.behaviour.i", "entity.name.type.object.reference.i", "entity.name.namespace.module.i", "variable.other.constant.value.i"], "dark": "#DCBDFB", "light": "#8250DF", "style": "bold" },
+    { "role": "behaviour keyword", "scopes": ["keyword.control.flow.behaviour.i"], "dark": "#F69D50", "light": "#BC4C00", "style": "bold" },
+    { "role": "knowledge keyword", "scopes": ["keyword.other.value.knowledge.i", "keyword.other.decision.knowledge.i", "keyword.other.answer.knowledge.i", "keyword.other.task.knowledge.i", "keyword.other.knowledge.i"], "dark": "#57AB5A", "light": "#116329", "style": "bold" },
+    { "role": "role", "scopes": ["entity.name.tag.role.i", "keyword.other.marker.over.i", "keyword.other.marker.from.i"], "dark": "#FC8DC7", "light": "#BF3989", "style": "" },
+    { "role": "open or unconfirmed", "scopes": ["markup.bold.open.i", "markup.italic.unconfirmed.i", "constant.language.state.progress.i"], "dark": "#DAAA3F", "light": "#9A6700", "style": "bold" },
+    { "role": "refused or blocked", "scopes": ["markup.bold.refused.i", "constant.language.state.waiting.i", "support.type.proof.none.i", "invalid.illegal.keyword.i", "invalid.illegal.trailing.i"], "dark": "#F47067", "light": "#CF222E", "style": "bold" },
+    { "role": "approved or shipped", "scopes": ["markup.bold.approved.i", "constant.language.state.shipped.i"], "dark": "#8DDB8C", "light": "#1A7F37", "style": "bold" },
+    { "role": "machine line", "scopes": ["meta.machine.i", "keyword.other.code.machine.i", "keyword.other.proof.machine.i", "keyword.other.state.machine.i", "keyword.other.origin.machine.i", "keyword.other.machine.i", "entity.name.namespace.product.i", "string.unquoted.path.i", "entity.name.function.symbol.i", "string.quoted.double.test-title.i", "support.type.proof.test.i", "support.type.proof.check.i", "support.type.origin.i", "constant.language.none.i", "constant.other.session.i", "keyword.other.location.i", "variable.other.environment.i", "entity.name.tag.database.i", "entity.name.function.record.i", "meta.reason.i"], "dark": "#768390", "light": "#6E7781", "style": "" },
+    { "role": "date and number", "scopes": ["constant.numeric.date.i", "constant.numeric.i", "constant.language.production.i"], "dark": "#96D0FF", "light": "#0A3069", "style": "" },
+    { "role": "reference", "scopes": ["markup.underline.link.reference.pull-request.i", "markup.underline.link.reference.commit.i", "markup.underline.link.reference.release.i"], "dark": "#96D0FF", "light": "#0969DA", "style": "underline" },
+    { "role": "note", "scopes": ["comment.line.note.i", "keyword.other.note.i"], "dark": "#636E7B", "light": "#8C959F", "style": "italic" }
+  ]
+}

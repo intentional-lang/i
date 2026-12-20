@@ -1,0 +1,243 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "i",
+  "scopeName": "source.i",
+  "fileTypes": ["i"],
+  "patterns": [
+    { "include": "#note" },
+    { "include": "#structure" },
+    { "include": "#behaviour" },
+    { "include": "#knowledge" },
+    { "include": "#machine" },
+    { "include": "#unknown" }
+  ],
+  "repository": {
+    "note": {
+      "match": "^\\s*(note)\\b(.*)$",
+      "captures": {
+        "0": { "name": "comment.line.note.i" },
+        "1": { "name": "keyword.other.note.i" }
+      }
+    },
+
+    "structure": {
+      "patterns": [
+        {
+          "match": "^\\s*(object)\\s+([\\w.-]+)(.*)$",
+          "captures": {
+            "1": { "name": "keyword.declaration.object.structure.i" },
+            "2": { "name": "entity.name.type.object.i" },
+            "3": { "name": "invalid.illegal.trailing.i" }
+          }
+        },
+        {
+          "match": "^\\s*(behaviour)\\s+([\\w.-]+)(.*)$",
+          "captures": {
+            "1": { "name": "keyword.declaration.behaviour.structure.i" },
+            "2": { "name": "entity.name.function.behaviour.i" },
+            "3": { "name": "invalid.illegal.trailing.i" }
+          }
+        },
+        {
+          "match": "^\\s*(uses)\\s+(?:([\\w.-]+)(/))?([\\w.-]+)(.*)$",
+          "captures": {
+            "1": { "name": "keyword.other.uses.structure.i" },
+            "2": { "name": "entity.name.namespace.module.i" },
+            "3": { "name": "punctuation.separator.module.i" },
+            "4": { "name": "entity.name.type.object.reference.i" },
+            "5": { "name": "invalid.illegal.trailing.i" }
+          }
+        },
+        {
+          "begin": "^\\s*(is)\\b",
+          "end": "$",
+          "beginCaptures": { "1": { "name": "keyword.other.is.structure.i" } },
+          "contentName": "string.unquoted.description.i",
+          "patterns": [{ "include": "#inline" }]
+        }
+      ]
+    },
+
+    "behaviour": {
+      "begin": "^\\s*(when|and|or|then|because)\\b",
+      "end": "$",
+      "beginCaptures": { "1": { "name": "keyword.control.flow.behaviour.i" } },
+      "contentName": "meta.sentence.i",
+      "patterns": [{ "include": "#inline" }]
+    },
+
+    "knowledge": {
+      "patterns": [
+        {
+          "begin": "^\\s*(value)\\s+([\\w.-]+)",
+          "end": "$",
+          "beginCaptures": {
+            "1": { "name": "keyword.other.value.knowledge.i" },
+            "2": { "name": "variable.other.constant.value.i" }
+          },
+          "patterns": [
+            { "match": "\\bin\\s+(env)\\s+([A-Z0-9_]+)", "captures": { "1": { "name": "keyword.other.location.i" }, "2": { "name": "variable.other.environment.i" } } },
+            { "match": "\\bin\\s+(database)\\s+([\\w.-]+)", "captures": { "1": { "name": "keyword.other.location.i" }, "2": { "name": "entity.name.tag.database.i" } } },
+            { "match": "\\bin\\s+((?:[\\w.-]+:)?[\\w./@-]+)", "captures": { "1": { "name": "string.unquoted.path.i" } } },
+            { "match": ",?\\s*chosen by [\\w.-]+", "name": "markup.italic.unconfirmed.i" },
+            { "include": "#inline" }
+          ]
+        },
+        {
+          "begin": "^\\s*(decision)\\s+(\\d{4}-\\d{2}-\\d{2})\\s+([\\w ]+?)(:)",
+          "end": "$",
+          "beginCaptures": {
+            "1": { "name": "keyword.other.decision.knowledge.i" },
+            "2": { "name": "constant.numeric.date.i" },
+            "3": { "name": "entity.name.tag.role.i" },
+            "4": { "name": "punctuation.separator.role.i" }
+          },
+          "patterns": [
+            { "match": "\\G\\s*(open)\\b", "captures": { "1": { "name": "markup.bold.open.i" } } },
+            { "match": "\\G\\s*(refused)\\b", "captures": { "1": { "name": "markup.bold.refused.i" } } },
+            { "match": "\\G\\s*(approved)\\b", "captures": { "1": { "name": "markup.bold.approved.i" } } },
+            { "match": ",\\s*(over:)", "captures": { "1": { "name": "keyword.other.marker.over.i" } } },
+            { "match": ",\\s*(from)\\s+", "captures": { "1": { "name": "keyword.other.marker.from.i" } } },
+            { "include": "#inline" }
+          ]
+        },
+        {
+          "begin": "^\\s*(answer:)",
+          "end": "$",
+          "beginCaptures": { "1": { "name": "keyword.other.answer.knowledge.i" } },
+          "patterns": [{ "include": "#inline" }]
+        },
+        {
+          "begin": "^\\s*(task)\\s+(\\d{4}-\\d{2}-\\d{2})?",
+          "end": "$",
+          "beginCaptures": {
+            "1": { "name": "keyword.other.task.knowledge.i" },
+            "2": { "name": "constant.numeric.date.i" }
+          },
+          "patterns": [{ "include": "#inline" }]
+        },
+        {
+          "begin": "^\\s*(rule|setting)\\b",
+          "end": "$",
+          "beginCaptures": { "1": { "name": "keyword.other.knowledge.i" } },
+          "patterns": [{ "include": "#inline" }]
+        }
+      ]
+    },
+
+    "machine": {
+      "patterns": [
+        {
+          "match": "^\\s*(code)\\s+(none)\\b(.*)$",
+          "captures": {
+            "0": { "name": "meta.machine.i" },
+            "1": { "name": "keyword.other.code.machine.i" },
+            "2": { "name": "constant.language.none.i" },
+            "3": { "name": "invalid.illegal.trailing.i" }
+          }
+        },
+        {
+          "match": "^\\s*(code)\\s+(database)\\s+([\\w.-]+)(?:\\s+(.+))?$",
+          "captures": {
+            "0": { "name": "meta.machine.i" },
+            "1": { "name": "keyword.other.code.machine.i" },
+            "2": { "name": "keyword.other.location.i" },
+            "3": { "name": "entity.name.tag.database.i" },
+            "4": { "name": "entity.name.function.record.i" }
+          }
+        },
+        {
+          "match": "^\\s*(code)\\s+(?:([\\w.-]+)(:))?(\\S+)(?:\\s+(\\S.*))?$",
+          "captures": {
+            "0": { "name": "meta.machine.i" },
+            "1": { "name": "keyword.other.code.machine.i" },
+            "2": { "name": "entity.name.namespace.product.i" },
+            "3": { "name": "punctuation.separator.product.i" },
+            "4": { "name": "string.unquoted.path.i" },
+            "5": { "name": "entity.name.function.symbol.i" }
+          }
+        },
+        {
+          "begin": "^\\s*(proof)\\s+(test)\\s+(?:([\\w.-]+)(:))?(\\S+)",
+          "end": "$",
+          "beginCaptures": {
+            "1": { "name": "keyword.other.proof.machine.i" },
+            "2": { "name": "support.type.proof.test.i" },
+            "3": { "name": "entity.name.namespace.product.i" },
+            "4": { "name": "punctuation.separator.product.i" },
+            "5": { "name": "string.unquoted.path.i" }
+          },
+          "contentName": "meta.machine.i",
+          "patterns": [{ "match": "\"[^\"]*\"", "name": "string.quoted.double.test-title.i" }]
+        },
+        {
+          "begin": "^\\s*(proof)\\s+(check)\\s+(\\d{4}-\\d{2}-\\d{2})?",
+          "end": "$",
+          "beginCaptures": {
+            "1": { "name": "keyword.other.proof.machine.i" },
+            "2": { "name": "support.type.proof.check.i" },
+            "3": { "name": "constant.numeric.date.i" }
+          },
+          "contentName": "meta.machine.i",
+          "patterns": [{ "include": "#inline" }]
+        },
+        {
+          "match": "^\\s*(proof)\\s+(none)\\b(.*)$",
+          "captures": {
+            "0": { "name": "meta.machine.i" },
+            "1": { "name": "keyword.other.proof.machine.i" },
+            "2": { "name": "support.type.proof.none.i" },
+            "3": { "name": "meta.reason.i" }
+          }
+        },
+        {
+          "begin": "^\\s*(state)\\s+(?:(prompted|coded|accepted|pushed)|(merged|deployed|released)|(waiting))\\b",
+          "end": "$",
+          "beginCaptures": {
+            "1": { "name": "keyword.other.state.machine.i" },
+            "2": { "name": "constant.language.state.progress.i" },
+            "3": { "name": "constant.language.state.shipped.i" },
+            "4": { "name": "constant.language.state.waiting.i" }
+          },
+          "contentName": "meta.machine.i",
+          "patterns": [{ "include": "#inline" }]
+        },
+        {
+          "begin": "^\\s*(origin)\\s+(session|commit)\\b",
+          "end": "$",
+          "beginCaptures": {
+            "1": { "name": "keyword.other.origin.machine.i" },
+            "2": { "name": "support.type.origin.i" }
+          },
+          "contentName": "meta.machine.i",
+          "patterns": [{ "match": "\\G\\s+(claude|codex|kimi|opencode|gemini|hermes|[a-z][\\w-]*)(?=\\s+(?:[0-9a-f]{6,}|ses_|unknown))", "captures": { "1": { "name": "entity.name.tag.role.i" } } }, { "match": "\\b(model)\\s+(\\S+)", "captures": { "1": { "name": "keyword.other.location.i" }, "2": { "name": "entity.name.namespace.product.i" } } }, { "include": "#inline" }, { "match": "\\b(?:[0-9a-f]{8}(?:-[0-9a-f-]+)?|ses_\\w+|unknown)\\b", "name": "constant.other.session.i" }]
+        },
+        {
+          "begin": "^\\s*(proof|state|origin)\\b",
+          "end": "$",
+          "beginCaptures": { "1": { "name": "keyword.other.machine.i" } },
+          "contentName": "meta.machine.i",
+          "patterns": [{ "include": "#inline" }]
+        }
+      ]
+    },
+
+    "unknown": {
+      "match": "^\\s*(\\S+)",
+      "captures": { "1": { "name": "invalid.illegal.keyword.i" } }
+    },
+
+    "inline": {
+      "patterns": [
+        { "match": "\\b\\d{4}-\\d{2}-\\d{2}\\b", "name": "constant.numeric.date.i" },
+        { "match": "\\b([\\w.-]+)(#)(\\d+)\\b", "name": "markup.underline.link.reference.pull-request.i" },
+        { "match": "\\b([\\w.-]+)(@)([0-9a-f]{6,40})\\b", "name": "markup.underline.link.reference.commit.i" },
+        { "match": "\\b(npm|chrome-web-store|addons-mozilla|app-store|google-play|mcp-registry)\\s+(\\S+)\\s+(\\d+\\.\\d+\\.\\d+\\S*)", "name": "markup.underline.link.reference.release.i" },
+        { "match": "\\b(production)\\b", "name": "constant.language.production.i" },
+        { "match": "\\b(owner|client|vendor|agent|claude|codex|kimi|opencode|gemini|hermes)(:)", "captures": { "1": { "name": "entity.name.tag.role.i" }, "2": { "name": "punctuation.separator.role.i" } } },
+        { "match": "\\b\\d+(?:[.,]\\d+)*(?:\\s?(?:%|percent|MB|GB|KB|ms|seconds|minutes|hours|days|tokens|dollars?|euros?))?\\b", "name": "constant.numeric.i" },
+        { "match": "\"[^\"]*\"", "name": "string.quoted.double.i" }
+      ]
+    }
+  }
+}

@@ -1,0 +1,7 @@
+examples/
+editors/node_modules/
+editors/vscode/compiler/
+editors/vscode/spec/
+.DS_Store
+*.vsix
+editors/vscode/docs/

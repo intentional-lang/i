@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>i cheat sheet</title>
+<style>
+@font-face {
+  font-family: "Schibsted Grotesk";
+  font-style: normal;
+  font-weight: 400 900;
+  src: url("{{font:schibsted-grotesk-latin}}") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 100 800;
+  src: url("{{font:jetbrains-mono-latin}}") format("woff2");
+}
+
+:root {
+  --paper: #FBFAF6;
+  --desk: #E9E6DE;
+  --ink: #1F2328;
+  --ink-soft: #4A525B;
+  --hair: #DDD8CC;
+  --panel: #F2EFE7;
+  --structure: #0550AE;
+  --name: #8250DF;
+  --behaviour: #BC4C00;
+  --knowledge: #116329;
+  --role: #BF3989;
+  --open: #9A6700;
+  --refused: #CF222E;
+  --shipped: #1A7F37;
+  --machine: #5F6872;
+  --number: #0A3069;
+  --ref: #0969DA;
+  --note: #6E7781;
+  color-scheme: light;
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    --paper: #1C2128;
+    --desk: #12161B;
+    --ink: #E6EDF3;
+    --ink-soft: #A8B3BE;
+    --hair: #343C46;
+    --panel: #22272E;
+    --structure: #6CB6FF;
+    --name: #DCBDFB;
+    --behaviour: #F69D50;
+    --knowledge: #57AB5A;
+    --role: #FC8DC7;
+    --open: #DAAA3F;
+    --refused: #F47067;
+    --shipped: #8DDB8C;
+    --machine: #8B96A2;
+    --number: #96D0FF;
+    --ref: #96D0FF;
+    --note: #8B96A2;
+    color-scheme: dark;
+  }
+}
+
+@page { size: A4 landscape; margin: 0; }
+
+* { box-sizing: border-box; }
+
+html { background: var(--desk); }
+
+body {
+  margin: 0;
+  padding: 24px 0;
+  font-family: "Schibsted Grotesk", system-ui, sans-serif;
+  font-size: 8pt;
+  line-height: 1.32;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: color-mix(in srgb, var(--structure) 26%, transparent); }
+
+.sheet {
+  width: 297mm;
+  height: 210mm;
+  margin: 0 auto;
+  padding: 9mm 10mm 8mm;
+  background: var(--paper);
+  box-shadow: 0 6px 28px rgb(0 0 0 / 0.14), 0 1px 3px rgb(0 0 0 / 0.08);
+  display: grid;
+  grid-template-columns: 110mm 1fr 76mm;
+  grid-template-rows: auto 1fr auto;
+  column-gap: 7mm;
+  overflow: hidden;
+}
+
+@media print {
+  html, body { background: var(--paper); padding: 0; }
+  .sheet { box-shadow: none; margin: 0; }
+}
+
+code, .code { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.93em; }
+
+/* Header: the name, the promise, and the loop. */
+header {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: end;
+  column-gap: 6mm;
+  padding-bottom: 3.4mm;
+  border-bottom: 1.2px solid var(--ink);
+  margin-bottom: 3.8mm;
+}
+
+.mark {
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 800;
+  font-size: 40pt;
+  line-height: 0.8;
+  color: var(--structure);
+  letter-spacing: -0.04em;
+}
+
+.title h1 {
+  margin: 0;
+  font-size: 17pt;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.title p {
+  margin: 1.6mm 0 0;
+  font-size: 9.2pt;
+  color: var(--ink-soft);
+  max-width: 92mm;
+}
+
+.loop {
+  display: flex;
+  align-items: center;
+  gap: 1.6mm;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.loop li {
+  display: grid;
+  gap: 0.6mm;
+  max-width: 27mm;
+}
+
+.loop b {
+  font-size: 9pt;
+  font-weight: 650;
+  display: flex;
+  align-items: center;
+  gap: 1.2mm;
+}
+
+.loop span { color: var(--ink-soft); font-size: 7.4pt; line-height: 1.25; }
+
+.loop .arrow { width: 5mm; height: 3mm; color: var(--hair); flex: none; align-self: center; margin-top: -3mm; }
+
+.play {
+  display: inline-grid;
+  place-items: center;
+  width: 4.6mm;
+  height: 4.6mm;
+  border-radius: 50%;
+  background: var(--structure);
+  color: var(--paper);
+}
+
+.loop .play { color: var(--paper); }
+
+.play svg { width: 2.1mm; height: 2.1mm; margin-left: 0.35mm; }
+
+/* Sections */
+section { break-inside: avoid; }
+
+.col { display: grid; align-content: start; gap: 3.4mm; min-width: 0; }
+
+.col + .col { border-left: 1px solid var(--hair); padding-left: 7mm; margin-left: -3.5mm; }
+
+h2 {
+  margin: 0 0 1.4mm;
+  font-size: 10.5pt;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+
+h2 small {
+  font-weight: 450;
+  font-size: 7.8pt;
+  color: var(--ink-soft);
+  letter-spacing: 0;
+  margin-left: 1.5mm;
+}
+
+p { margin: 0; }
+
+ul.plain { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.6mm; }
+
+ul.plain li { padding-left: 3mm; position: relative; }
+
+ul.plain li::before {
+  content: "";
+  position: absolute;
+  left: 0.4mm;
+  top: 0.62em;
+  width: 1.1mm;
+  height: 1.1mm;
+  border-radius: 50%;
+  background: var(--ink-soft);
+}
+
+/* The annotated object */
+.anatomy {
+  display: grid;
+  grid-template-columns: 1fr 21mm;
+  column-gap: 2.5mm;
+  background: var(--panel);
+  border-radius: 1.6mm;
+  padding: 3mm 3mm 3mm 3.4mm;
+}
+
+.anatomy .lines { display: contents; }
+
+.line {
+  grid-column: 1;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 7.2pt;
+  line-height: 1.6;
+  white-space: pre;
+}
+
+.gap { height: 1.62em; }
+
+.brace {
+  grid-column: 2;
+  border: 1.1px solid currentColor;
+  border-left: none;
+  border-radius: 0 1mm 1mm 0;
+  padding: 0 0 0 1.8mm;
+  margin: 0.8mm 0;
+  display: flex;
+  align-items: center;
+  font-size: 7pt;
+  line-height: 1.2;
+}
+
+.brace b { display: block; font-weight: 650; }
+.brace span { color: var(--ink-soft); }
+.brace.you { color: var(--behaviour); }
+.brace.know { color: var(--knowledge); }
+.brace.agent { color: var(--machine); }
+.brace.what { color: var(--structure); }
+
+.minimal {
+  background: var(--panel);
+  border-radius: 1.6mm;
+  padding: 2.4mm 3.4mm;
+  margin-top: 1.6mm;
+}
+
+.minimal .line { font-size: 7.2pt; }
+
+.lead { color: var(--ink-soft); }
+
+/* Syntax colours from editors/palette.json */
+.s { color: var(--structure); font-weight: 700; }
+.n { color: var(--name); font-weight: 700; }
+.b { color: var(--behaviour); font-weight: 700; }
+.k { color: var(--knowledge); font-weight: 700; }
+.r { color: var(--role); }
+.o { color: var(--open); font-weight: 700; }
+.x { color: var(--refused); font-weight: 700; }
+.ok { color: var(--shipped); font-weight: 700; }
+.m { color: var(--machine); }
+.d { color: var(--number); }
+.ref { color: var(--ref); text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 0.7px; }
+
+/* Keywords */
+.keywords { display: grid; gap: 1.6mm; }
+
+.group h3 {
+  margin: 0 0 0.6mm;
+  font-size: 7.6pt;
+  font-weight: 650;
+  color: var(--ink-soft);
+}
+
+.group dl { margin: 0; display: grid; grid-template-columns: 15mm 1fr; gap: 0.3mm 2mm; }
+.group dt { font-family: "JetBrains Mono", monospace; font-size: 7.6pt; font-weight: 700; }
+.group dd { margin: 0; }
+.group.structure dt { color: var(--structure); }
+.group.behaviour dt { color: var(--behaviour); }
+.group.knowledge dt { color: var(--knowledge); }
+.group.machine dt { color: var(--machine); font-weight: 500; }
+.group.machine dd { color: var(--ink-soft); }
+
+/* Decisions */
+.decisions { background: var(--panel); border-radius: 1.6mm; padding: 2.4mm 3mm; display: grid; gap: 0.3mm; }
+.decisions .line { font-size: 6.9pt; white-space: pre-wrap; padding-left: 2ch; text-indent: -2ch; line-height: 1.5; }
+
+dl.legend { margin: 1.4mm 0 0; display: grid; grid-template-columns: auto 1fr; gap: 0.6mm 2mm; }
+dl.legend dt { font-family: "JetBrains Mono", monospace; font-size: 7.4pt; }
+dl.legend dd { margin: 0; }
+
+/* States */
+.track { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8mm 0.6mm; margin: 0.4mm 0 1.6mm; }
+
+.chip {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 6.9pt;
+  font-weight: 700;
+  padding: 0.1mm 1.3mm;
+  border-radius: 1mm;
+  border: 1px solid currentColor;
+}
+
+.chip.o { color: var(--open); background: color-mix(in srgb, var(--open) 9%, transparent); }
+.chip.ok { color: var(--shipped); background: color-mix(in srgb, var(--shipped) 9%, transparent); }
+.chip.x { color: var(--refused); background: color-mix(in srgb, var(--refused) 9%, transparent); }
+
+.track svg { width: 2.4mm; height: 2.4mm; color: var(--ink-soft); flex: none; }
+
+.refs { display: grid; grid-template-columns: auto 1fr; gap: 0.4mm 2.5mm; align-items: baseline; }
+.after { margin-top: 1.6mm; color: var(--ink-soft); }
+.after .ref, .after .d { font-family: "JetBrains Mono", monospace; font-size: 0.93em; }
+.refs dt { font-family: "JetBrains Mono", monospace; font-size: 7.4pt; }
+.refs dd { margin: 0; color: var(--ink-soft); }
+
+/* Commands */
+table { border-collapse: collapse; width: 100%; }
+td { padding: 0.55mm 0; vertical-align: top; border-top: 1px solid var(--hair); }
+tr:first-child td { border-top: none; }
+td:first-child { white-space: nowrap; padding-right: 2.5mm; font-family: "JetBrains Mono", monospace; font-size: 7.6pt; font-weight: 700; color: var(--structure); }
+
+footer {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  gap: 6mm;
+  margin-top: 3mm;
+  padding-top: 2mm;
+  border-top: 1px solid var(--hair);
+  color: var(--ink-soft);
+  font-size: 7.4pt;
+}
+</style>
+</head>
+<body>
+<main class="sheet">
+
+<header>
+  <div class="mark" aria-hidden="true">i</div>
+  <div class="title">
+    <h1>i cheat sheet</h1>
+    <p>Write what the product does, in words its users would use. Compile, and an agent changes the code to match.</p>
+  </div>
+  <ol class="loop">
+    <li><b>Edit</b><span>a <code>.i</code> file under <code>i/objects/</code></span></li>
+    <svg class="arrow" viewBox="0 0 20 12" aria-hidden="true"><path d="M1 6h16M12 1.5 17 6l-5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <li><b>Save, then <span class="play"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0 10 6 0 12z" fill="currentColor"/></svg></span></b><span>or run <code>i compile</code></span></li>
+    <svg class="arrow" viewBox="0 0 20 12" aria-hidden="true"><path d="M1 6h16M12 1.5 17 6l-5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <li><b>The agent codes</b><span>and runs the tests</span></li>
+    <svg class="arrow" viewBox="0 0 20 12" aria-hidden="true"><path d="M1 6h16M12 1.5 17 6l-5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <li><b>It rewrites the i</b><span>into proper i, with its four lines</span></li>
+    <svg class="arrow" viewBox="0 0 20 12" aria-hidden="true"><path d="M1 6h16M12 1.5 17 6l-5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <li><b>You review</b><span>and commit, or run <code>i undo</code></span></li>
+  </ol>
+</header>
+
+<div class="col">
+  <section>
+    <h2>An object <small>one per file: <code>i/objects/shop/cart.i</code></small></h2>
+    <div class="anatomy">
+      <div class="line"><span class="s">object</span> <span class="n">cart</span></div>
+      <div class="brace what" style="grid-row: 1 / span 3"><div><b>What it is</b><span>you write</span></div></div>
+      <div class="line">  <span class="s">is</span> the basket a customer fills before paying</div>
+      <div class="line">  <span class="s">uses</span> <span class="n">catalogue</span></div>
+      <div class="line">  <span class="k">value</span> <span class="n">MAX_ITEMS</span> <span class="d">10</span> items <span class="m">in shop:src/cart.js</span></div>
+      <div class="brace know" style="grid-row: 4 / span 3"><div><b>What it knows</b><span>you write</span></div></div>
+      <div class="line">  <span class="k">rule</span> a cart never holds an item out of stock</div>
+      <div class="line">  <span class="k">decision</span> <span class="d">2026-12-20</span> <span class="r">owner:</span> carts expire in <span class="d">30 days</span></div>
+      <div class="line gap"></div>
+      <div class="line">  <span class="s">behaviour</span> <span class="n">refuses-a-full-cart</span></div>
+      <div class="brace you" style="grid-row: 8 / span 5"><div><b>What people see</b><span>you write</span></div></div>
+      <div class="line">    <span class="b">when</span> the cart holds <span class="n">MAX_ITEMS</span> items</div>
+      <div class="line">    <span class="b">and</span> the customer adds an item</div>
+      <div class="line">    <span class="b">then</span> the customer sees that the cart is full</div>
+      <div class="line">    <span class="b">because</span> a full cart slows the checkout</div>
+      <div class="line">    <span class="m">code shop:src/cart.js addItem</span></div>
+      <div class="brace agent" style="grid-row: 13 / span 4"><div><b>The agent writes</b><span>after it codes</span></div></div>
+      <div class="line">    <span class="m">proof test test/cart.test.js "refuses when full"</span></div>
+      <div class="line">    <span class="m">state</span> <span class="ok">merged</span> <span class="ref">shop#12</span> <span class="d">2026-12-20</span></div>
+      <div class="line">    <span class="m">origin session claude f486e8d4</span> <span class="d">2026-12-20</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>A new behaviour needs only this</h2>
+    <p class="lead">Leave <code>code</code>, <code>proof</code>, <code>state</code> and <code>origin</code> out. The compiler ignores any you type, and editor suggestions often invent them.</p>
+    <div class="minimal">
+      <div class="line">  <span class="s">behaviour</span> <span class="n">allows-removing-items</span></div>
+      <div class="line">    <span class="b">when</span> the customer removes an item from the cart</div>
+      <div class="line">    <span class="b">then</span> the item is no longer in the cart</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Writing a behaviour</h2>
+    <ul class="plain">
+      <li>One situation leads to one result. Two outcomes make two behaviours.</li>
+      <li><code class="b">then</code> says what someone sees. It names the observer when that is not the user.</li>
+      <li>Write in the present tense, as the line reads once the code ships.</li>
+      <li>Name a value instead of its number: <code>when the cart holds <span class="n">MAX_ITEMS</span> items</code>.</li>
+      <li>To fix a bug, correct the <code class="b">then</code> line. To remove a behaviour, delete its lines. Then compile.</li>
+    </ul>
+  </section>
+</div>
+
+<div class="col">
+  <section>
+    <h2>The 20 keywords</h2>
+    <div class="keywords">
+      <div class="group structure">
+        <h3>Structure</h3>
+        <dl>
+          <dt>object</dt><dd>the thing, named by its users</dd>
+          <dt>is</dt><dd>what it is, in one sentence</dd>
+          <dt>uses</dt><dd>another object it depends on</dd>
+          <dt>behaviour</dt><dd>one thing it does</dd>
+        </dl>
+      </div>
+      <div class="group behaviour">
+        <h3>Behaviour</h3>
+        <dl>
+          <dt>when</dt><dd>the situation that starts it</dd>
+          <dt>and</dt><dd>one more condition, or one more result</dd>
+          <dt>or</dt><dd>another situation with the same result</dd>
+          <dt>then</dt><dd>what someone sees happen</dd>
+          <dt>because</dt><dd>the intention behind it</dd>
+        </dl>
+      </div>
+      <div class="group knowledge">
+        <h3>Knowledge</h3>
+        <dl>
+          <dt>rule</dt><dd>true of the object at all times</dd>
+          <dt>value</dt><dd>a number the code reads, and where</dd>
+          <dt>setting</dt><dd>a setting kept on a vendor's account</dd>
+          <dt>decision</dt><dd>a choice, its date and who made it</dd>
+          <dt>answer:</dt><dd>the answer to an open decision, under it</dd>
+          <dt>task</dt><dd>a one off action with a lasting effect</dd>
+          <dt>note</dt><dd>a comment for people</dd>
+        </dl>
+      </div>
+      <div class="group machine">
+        <h3>Machine: the agent writes them</h3>
+        <dl>
+          <dt>code</dt><dd>the product, file and symbol</dd>
+          <dt>proof</dt><dd>the test or check that shows it works</dd>
+          <dt>state</dt><dd>how far it has gone</dd>
+          <dt>origin</dt><dd>the session that built it</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Files and rules</h2>
+    <ul class="plain">
+      <li>A <code>.i</code> file holds one object and carries its name. It stays under 200 lines.</li>
+      <li>Names are lowercase words joined by hyphens. Accounts go in <code>i/objects/accounts/</code>.</li>
+      <li><code>i/CONTEXT.md</code> lists every object and maps product names to repositories.</li>
+      <li>Keywords are English. The text after them can be in any language.</li>
+      <li>Indent by two spaces. Write dates as <code class="d">2026-12-20</code>, in UTC.</li>
+      <li>Never write an em or en dash, or the private name of a third party.</li>
+    </ul>
+  </section>
+</div>
+
+<div class="col">
+  <section>
+    <h2>States <small>the agent moves them</small></h2>
+    <dl class="refs">
+      <dt><span class="chip o">prompted</span></dt><dd>written in i, no code yet</dd>
+      <dt><span class="chip o">coded</span></dt><dd>code nobody has approved</dd>
+      <dt><span class="chip o">accepted</span></dt><dd>code the owner approved</dd>
+      <dt><span class="chip o">pushed</span></dt><dd>on a remote branch</dd>
+      <dt><span class="chip ok">merged</span></dt><dd>on the main branch</dd>
+      <dt><span class="chip ok">deployed</span></dt><dd>runs in production</dd>
+      <dt><span class="chip ok">released</span></dt><dd>published as a package or an app</dd>
+      <dt><span class="chip x">waiting</span></dt><dd>blocked, and the line says by whom</dd>
+    </dl>
+    <p class="after">After the state comes where it is: <span class="ref">shop#12</span> a pull request, <span class="ref">shop@cf0be8b</span> a commit, <span class="d">production</span> a deploy.</p>
+  </section>
+
+  <section>
+    <h2>Decisions</h2>
+    <div class="decisions">
+      <div class="line"><span class="k">decision</span> <span class="d">2026-12-20</span> <span class="r">owner:</span> bill monthly, <span class="r">over:</span> yearly</div>
+      <div class="line"><span class="k">decision</span> <span class="d">2026-12-20</span> <span class="r">owner:</span> <span class="x">refused</span> an empty cart button</div>
+      <div class="line"><span class="k">decision</span> <span class="d">2026-12-20</span> <span class="r">owner:</span> <span class="o">open</span>, keep carts after logout</div>
+      <div class="line">  <span class="k">answer:</span> yes, for 30 days</div>
+      <div class="line"><span class="k">decision</span> <span class="d">2026-12-20</span> <span class="r">claude:</span> remove by position, <span class="r">over:</span> by id</div>
+    </div>
+    <dl class="legend">
+      <dt class="r">owner:</dt><dd>a role, never a person: <code>owner</code>, <code>client</code>, <code>vendor</code>, or the agent</dd>
+      <dt class="r">over:</dt><dd>the option set aside</dd>
+      <dt class="x">refused</dt><dd>records a no</dd>
+      <dt class="o">open</dt><dd>a question for the person who signs it. Write an <code class="k">answer:</code> line under it, here or in <code>i/open.i</code>, then compile.</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Commands</h2>
+    <table>
+      <tr><td>i compile</td><td>the agent implements your edits</td></tr>
+      <tr><td>i undo</td><td>restores the code from before the run</td></tr>
+      <tr><td>i status</td><td>lists what i has not recorded</td></tr>
+      <tr><td>i sync</td><td>writes i for code with none</td></tr>
+      <tr><td>i check</td><td>checks <code>.i</code> files against the rules</td></tr>
+    </table>
+  </section>
+</div>
+
+<footer>
+  <span>In VS Code: <span class="play" style="vertical-align:-0.9mm"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0 10 6 0 12z" fill="currentColor"/></svg></span> compiles. A keyword and a space indents its line. Esc drops a grey suggestion.</span>
+  <span>Full rules in <code>i/_spec/</code>. Text version in <code>i/CHEATSHEET.md</code>.</span>
+</footer>
+
+</main>
+</body>
+</html>

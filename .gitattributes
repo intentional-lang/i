@@ -1,0 +1,2 @@
+# GitHub reads .i as SWIG or Assembly; show i files as plain text until Linguist knows i.
+*.i linguist-language=Text

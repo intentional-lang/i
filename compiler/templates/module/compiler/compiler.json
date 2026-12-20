@@ -1,0 +1,9 @@
+{
+  "harness": "claude",
+  "model": null,
+  "base": "compiled",
+  "hidden": false,
+  "strict": false,
+  "background": "local",
+  "privateNames": []
+}

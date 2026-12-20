@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="603" height="292" viewBox="0 0 603 292" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">
+<rect width="100%" height="100%" rx="8" fill="#FFFFFF"/>
+<text x="20" y="35" xml:space="preserve"><tspan fill="#0550AE" font-weight="bold">object</tspan><tspan fill="#1F2328"> </tspan><tspan fill="#8250DF" font-weight="bold">lock-screen</tspan></text>
+<text x="20" y="56" xml:space="preserve"><tspan fill="#1F2328">  </tspan><tspan fill="#0550AE" font-weight="bold">is</tspan><tspan fill="#1F2328"> the screen of the locked wallet app</tspan></text>
+<text x="20" y="77" xml:space="preserve"><tspan fill="#6E7781">  code wallet:</tspan><tspan fill="#6E7781">src/ui/Unlock.tsx</tspan><tspan fill="#6E7781"> useDeviceUnlock</tspan></text>
+<text x="20" y="98" xml:space="preserve"></text>
+<text x="20" y="119" xml:space="preserve"><tspan fill="#1F2328">  </tspan><tspan fill="#0550AE" font-weight="bold">behaviour</tspan><tspan fill="#1F2328"> </tspan><tspan fill="#8250DF" font-weight="bold">asks-without-a-tap</tspan></text>
+<text x="20" y="140" xml:space="preserve"><tspan fill="#1F2328">    </tspan><tspan fill="#BC4C00" font-weight="bold">when</tspan><tspan fill="#1F2328"> the lock screen shows</tspan></text>
+<text x="20" y="161" xml:space="preserve"><tspan fill="#1F2328">    </tspan><tspan fill="#BC4C00" font-weight="bold">and</tspan><tspan fill="#1F2328"> unlock with a face or a finger is on</tspan></text>
+<text x="20" y="182" xml:space="preserve"><tspan fill="#1F2328">    </tspan><tspan fill="#BC4C00" font-weight="bold">then</tspan><tspan fill="#1F2328"> the phone asks for the face or the finger with no tap</tspan></text>
+<text x="20" y="203" xml:space="preserve"><tspan fill="#1F2328">    </tspan><tspan fill="#BC4C00" font-weight="bold">because</tspan><tspan fill="#1F2328"> the user expects the app to ask by itself</tspan></text>
+<text x="20" y="224" xml:space="preserve"><tspan fill="#1F2328">    </tspan><tspan fill="#116329" font-weight="bold">decision</tspan><tspan fill="#1F2328"> </tspan><tspan fill="#0A3069">2026-12-16</tspan><tspan fill="#1F2328"> </tspan><tspan fill="#BF3989">owner</tspan><tspan fill="#1F2328">: </tspan><tspan fill="#CF222E" font-weight="bold">refused</tspan><tspan fill="#1F2328"> a button to start the unlock</tspan></text>
+<text x="20" y="245" xml:space="preserve"><tspan fill="#1F2328">    </tspan><tspan fill="#6E7781">proof</tspan><tspan fill="#1F2328"> </tspan><tspan fill="#6E7781">test</tspan><tspan fill="#1F2328"> </tspan><tspan fill="#6E7781">e2e/unlock.e2e.ts</tspan><tspan fill="#6E7781"> </tspan><tspan fill="#6E7781">"asks the phone once with no tap"</tspan></text>
+<text x="20" y="266" xml:space="preserve"><tspan fill="#1F2328">    </tspan><tspan fill="#6E7781">state</tspan><tspan fill="#1F2328"> </tspan><tspan fill="#1A7F37" font-weight="bold">merged</tspan><tspan fill="#6E7781"> </tspan><tspan fill="#0969DA" text-decoration="underline">wallet#33</tspan><tspan fill="#6E7781"> </tspan><tspan fill="#0A3069">2026-12-16</tspan></text>
+</svg>

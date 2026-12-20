@@ -1,0 +1,13 @@
+{
+  "name": "i-editors",
+  "private": true,
+  "type": "module",
+  "description": "Builds the colour files of i and renders i snippets to SVG for GitHub.",
+  "scripts": {
+    "build": "node build.mjs",
+    "render": "node render.mjs"
+  },
+  "devDependencies": {
+    "shiki": "^3.23.0"
+  }
+}

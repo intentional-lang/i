@@ -1,0 +1,171 @@
+{
+  "name": "i dark",
+  "type": "dark",
+  "colors": {
+    "editor.background": "#22272E",
+    "editor.foreground": "#ADBAC7"
+  },
+  "tokenColors": [
+    {
+      "name": "structure keyword",
+      "scope": [
+        "keyword.declaration.object.structure.i",
+        "keyword.declaration.behaviour.structure.i",
+        "keyword.other.is.structure.i",
+        "keyword.other.uses.structure.i"
+      ],
+      "settings": {
+        "foreground": "#6CB6FF",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "name",
+      "scope": [
+        "entity.name.type.object.i",
+        "entity.name.function.behaviour.i",
+        "entity.name.type.object.reference.i",
+        "entity.name.namespace.module.i",
+        "variable.other.constant.value.i"
+      ],
+      "settings": {
+        "foreground": "#DCBDFB",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "behaviour keyword",
+      "scope": [
+        "keyword.control.flow.behaviour.i"
+      ],
+      "settings": {
+        "foreground": "#F69D50",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "knowledge keyword",
+      "scope": [
+        "keyword.other.value.knowledge.i",
+        "keyword.other.decision.knowledge.i",
+        "keyword.other.answer.knowledge.i",
+        "keyword.other.task.knowledge.i",
+        "keyword.other.knowledge.i"
+      ],
+      "settings": {
+        "foreground": "#57AB5A",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "role",
+      "scope": [
+        "entity.name.tag.role.i",
+        "keyword.other.marker.over.i",
+        "keyword.other.marker.from.i"
+      ],
+      "settings": {
+        "foreground": "#FC8DC7"
+      }
+    },
+    {
+      "name": "open or unconfirmed",
+      "scope": [
+        "markup.bold.open.i",
+        "markup.italic.unconfirmed.i",
+        "constant.language.state.progress.i"
+      ],
+      "settings": {
+        "foreground": "#DAAA3F",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "refused or blocked",
+      "scope": [
+        "markup.bold.refused.i",
+        "constant.language.state.waiting.i",
+        "support.type.proof.none.i",
+        "invalid.illegal.keyword.i",
+        "invalid.illegal.trailing.i"
+      ],
+      "settings": {
+        "foreground": "#F47067",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "approved or shipped",
+      "scope": [
+        "markup.bold.approved.i",
+        "constant.language.state.shipped.i"
+      ],
+      "settings": {
+        "foreground": "#8DDB8C",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "machine line",
+      "scope": [
+        "meta.machine.i",
+        "keyword.other.code.machine.i",
+        "keyword.other.proof.machine.i",
+        "keyword.other.state.machine.i",
+        "keyword.other.origin.machine.i",
+        "keyword.other.machine.i",
+        "entity.name.namespace.product.i",
+        "string.unquoted.path.i",
+        "entity.name.function.symbol.i",
+        "string.quoted.double.test-title.i",
+        "support.type.proof.test.i",
+        "support.type.proof.check.i",
+        "support.type.origin.i",
+        "constant.language.none.i",
+        "constant.other.session.i",
+        "keyword.other.location.i",
+        "variable.other.environment.i",
+        "entity.name.tag.database.i",
+        "entity.name.function.record.i",
+        "meta.reason.i"
+      ],
+      "settings": {
+        "foreground": "#768390"
+      }
+    },
+    {
+      "name": "date and number",
+      "scope": [
+        "constant.numeric.date.i",
+        "constant.numeric.i",
+        "constant.language.production.i"
+      ],
+      "settings": {
+        "foreground": "#96D0FF"
+      }
+    },
+    {
+      "name": "reference",
+      "scope": [
+        "markup.underline.link.reference.pull-request.i",
+        "markup.underline.link.reference.commit.i",
+        "markup.underline.link.reference.release.i"
+      ],
+      "settings": {
+        "foreground": "#96D0FF",
+        "fontStyle": "underline"
+      }
+    },
+    {
+      "name": "note",
+      "scope": [
+        "comment.line.note.i",
+        "keyword.other.note.i"
+      ],
+      "settings": {
+        "foreground": "#636E7B",
+        "fontStyle": "italic"
+      }
+    }
+  ]
+}

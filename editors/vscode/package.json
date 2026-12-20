@@ -1,0 +1,527 @@
+{
+  "name": "i-language",
+  "displayName": "i",
+  "description": "The i language in VS Code: syntax colours, and a Compile button that has an agent of any harness and any model implement the .i files you changed.",
+  "version": "0.1.0",
+  "publisher": "i-language",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:i",
+    "workspaceContains:i/CONTEXT.md"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "i",
+        "aliases": [
+          "i"
+        ],
+        "extensions": [
+          ".i"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "i",
+        "scopeName": "source.i",
+        "path": "./syntaxes/i.tmLanguage.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "i.compile",
+        "title": "Compile",
+        "category": "i",
+        "icon": "$(play)"
+      },
+      {
+        "command": "i.compileStep",
+        "title": "Compile step by step",
+        "category": "i"
+      },
+      {
+        "command": "i.sync",
+        "title": "Sync i with the code",
+        "category": "i"
+      },
+      {
+        "command": "i.status",
+        "title": "Status",
+        "category": "i"
+      },
+      {
+        "command": "i.undo",
+        "title": "Undo the last agent run",
+        "category": "i"
+      },
+      {
+        "command": "i.stop",
+        "title": "Stop",
+        "category": "i",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "i.pickHarness",
+        "title": "Pick a harness",
+        "category": "i"
+      },
+      {
+        "command": "i.pickModel",
+        "title": "Pick a model",
+        "category": "i"
+      },
+      {
+        "command": "i.menu",
+        "title": "Menu",
+        "category": "i"
+      },
+      {
+        "command": "i.cheatSheet",
+        "title": "Cheat sheet",
+        "category": "i",
+        "icon": "$(book)"
+      },
+      {
+        "command": "i.syncPath",
+        "title": "Sync i with this code",
+        "category": "i",
+        "icon": "$(sync)"
+      },
+      {
+        "command": "i.openQuestions",
+        "title": "Open questions",
+        "category": "i",
+        "icon": "$(question)"
+      },
+      {
+        "command": "i.goToQuestion",
+        "title": "Go to the question",
+        "category": "i"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "i.compile",
+          "when": "resourceExtname == .i && !i.running",
+          "group": "navigation"
+        },
+        {
+          "command": "i.stop",
+          "when": "resourceExtname == .i && i.running",
+          "group": "navigation"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "i.syncPath",
+          "when": "resourceScheme == file",
+          "group": "7_modification"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "i.syncPath",
+          "when": "false"
+        },
+        {
+          "command": "i.goToQuestion",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "i",
+      "properties": {
+        "i.harness": {
+          "type": "string",
+          "default": "claude",
+          "description": "The harness that runs the agent stages: claude, codex, kimi, opencode, gemini, hermes, or a harness declared in i/compiler/compiler.json."
+        },
+        "i.model": {
+          "type": "string",
+          "description": "The model. A model the harness does not reach by itself, or any model written magpie/<provider>/<model>, runs through magpie."
+        },
+        "i.base": {
+          "type": "string",
+          "default": "compiled",
+          "description": "What the .i files are compared with: compiled (the last compile), HEAD, a branch or a commit, or code."
+        },
+        "i.hidden": {
+          "type": "boolean",
+          "default": false,
+          "description": "Run the harness in its print mode in the i output panel, instead of its own interface in a terminal tab."
+        },
+        "i.promptDelayMs": {
+          "type": "number",
+          "default": 4000,
+          "description": "For a harness that takes its first prompt only once it has started, such as Kimi, how long to wait before typing it."
+        },
+        "i.compiler.path": {
+          "type": "string",
+          "description": "The i compiler script (bin/i.mjs), when it is not the one shipped with the extension."
+        }
+      }
+    },
+    "configurationDefaults": {
+      "editor.tokenColorCustomizations": {
+        "[*Dark*]": {
+          "textMateRules": [
+            {
+              "name": "structure keyword",
+              "scope": [
+                "keyword.declaration.object.structure.i",
+                "keyword.declaration.behaviour.structure.i",
+                "keyword.other.is.structure.i",
+                "keyword.other.uses.structure.i"
+              ],
+              "settings": {
+                "foreground": "#6CB6FF",
+                "fontStyle": "bold"
+              }
+            },
+            {
+              "name": "name",
+              "scope": [
+                "entity.name.type.object.i",
+                "entity.name.function.behaviour.i",
+                "entity.name.type.object.reference.i",
+                "entity.name.namespace.module.i",
+                "variable.other.constant.value.i"
+              ],
+              "settings": {
+                "foreground": "#DCBDFB",
+                "fontStyle": "bold"
+              }
+            },
+            {
+              "name": "behaviour keyword",
+              "scope": [
+                "keyword.control.flow.behaviour.i"
+              ],
+              "settings": {
+                "foreground": "#F69D50",
+                "fontStyle": "bold"
+              }
+            },
+            {
+              "name": "knowledge keyword",
+              "scope": [
+                "keyword.other.value.knowledge.i",
+                "keyword.other.decision.knowledge.i",
+                "keyword.other.answer.knowledge.i",
+                "keyword.other.task.knowledge.i",
+                "keyword.other.knowledge.i"
+              ],
+              "settings": {
+                "foreground": "#57AB5A",
+                "fontStyle": "bold"
+              }
+            },
+            {
+              "name": "role",
+              "scope": [
+                "entity.name.tag.role.i",
+                "keyword.other.marker.over.i",
+                "keyword.other.marker.from.i"
+              ],
+              "settings": {
+                "foreground": "#FC8DC7"
+              }
+            },
+            {
+              "name": "open or unconfirmed",
+              "scope": [
+                "markup.bold.open.i",
+                "markup.italic.unconfirmed.i",
+                "constant.language.state.progress.i"
+              ],
+              "settings": {
+                "foreground": "#DAAA3F",
+                "fontStyle": "bold"
+              }
+            },
+            {
+              "name": "refused or blocked",
+              "scope": [
+                "markup.bold.refused.i",
+                "constant.language.state.waiting.i",
+                "support.type.proof.none.i",
+                "invalid.illegal.keyword.i",
+                "invalid.illegal.trailing.i"
+              ],
+              "settings": {
+                "foreground": "#F47067",
+                "fontStyle": "bold"
+              }
+            },
+            {
+              "name": "approved or shipped",
+              "scope": [
+                "markup.bold.approved.i",
+                "constant.language.state.shipped.i"
+              ],
+              "settings": {
+                "foreground": "#8DDB8C",
+                "fontStyle": "bold"
+              }
+            },
+            {
+              "name": "machine line",
+              "scope": [
+                "meta.machine.i",
+                "keyword.other.code.machine.i",
+                "keyword.other.proof.machine.i",
+                "keyword.other.state.machine.i",
+                "keyword.other.origin.machine.i",
+                "keyword.other.machine.i",
+                "entity.name.namespace.product.i",
+                "string.unquoted.path.i",
+                "entity.name.function.symbol.i",
+                "string.quoted.double.test-title.i",
+                "support.type.proof.test.i",
+                "support.type.proof.check.i",
+                "support.type.origin.i",
+                "constant.language.none.i",
+                "constant.other.session.i",
+                "keyword.other.location.i",
+                "variable.other.environment.i",
+                "entity.name.tag.database.i",
+                "entity.name.function.record.i",
+                "meta.reason.i"
+              ],
+              "settings": {
+                "foreground": "#768390"
+              }
+            },
+            {
+              "name": "date and number",
+              "scope": [
+                "constant.numeric.date.i",
+                "constant.numeric.i",
+                "constant.language.production.i"
+              ],
+              "settings": {
+                "foreground": "#96D0FF"
+              }
+            },
+            {
+              "name": "reference",
+              "scope": [
+                "markup.underline.link.reference.pull-request.i",
+                "markup.underline.link.reference.commit.i",
+                "markup.underline.link.reference.release.i"
+              ],
+              "settings": {
+                "foreground": "#96D0FF",
+                "fontStyle": "underline"
+              }
+            },
+            {
+              "name": "note",
+              "scope": [
+                "comment.line.note.i",
+                "keyword.other.note.i"
+              ],
+              "settings": {
+                "foreground": "#636E7B",
+                "fontStyle": "italic"
+              }
+            }
+          ]
+        },
+        "[*Light*]": {
+          "textMateRules": [
+            {
+              "name": "structure keyword",
+              "scope": [
+                "keyword.declaration.object.structure.i",
+                "keyword.declaration.behaviour.structure.i",
+                "keyword.other.is.structure.i",
+                "keyword.other.uses.structure.i"
+              ],
+              "settings": {
+                "foreground": "#0550AE",
+                "fontStyle": "bold"
+              }
+            },
+            {
+              "name": "name",
+              "scope": [
+                "entity.name.type.object.i",
+                "entity.name.function.behaviour.i",
+                "entity.name.type.object.reference.i",
+                "entity.name.namespace.module.i",
+                "variable.other.constant.value.i"
+              ],
+              "settings": {
+                "foreground": "#8250DF",
+                "fontStyle": "bold"
+              }
+            },
+            {
+              "name": "behaviour keyword",
+              "scope": [
+                "keyword.control.flow.behaviour.i"
+              ],
+              "settings": {
+                "foreground": "#BC4C00",
+                "fontStyle": "bold"
+              }
+            },
+            {
+              "name": "knowledge keyword",
+              "scope": [
+                "keyword.other.value.knowledge.i",
+                "keyword.other.decision.knowledge.i",
+                "keyword.other.answer.knowledge.i",
+                "keyword.other.task.knowledge.i",
+                "keyword.other.knowledge.i"
+              ],
+              "settings": {
+                "foreground": "#116329",
+                "fontStyle": "bold"
+              }
+            },
+            {
+              "name": "role",
+              "scope": [
+                "entity.name.tag.role.i",
+                "keyword.other.marker.over.i",
+                "keyword.other.marker.from.i"
+              ],
+              "settings": {
+                "foreground": "#BF3989"
+              }
+            },
+            {
+              "name": "open or unconfirmed",
+              "scope": [
+                "markup.bold.open.i",
+                "markup.italic.unconfirmed.i",
+                "constant.language.state.progress.i"
+              ],
+              "settings": {
+                "foreground": "#9A6700",
+                "fontStyle": "bold"
+              }
+            },
+            {
+              "name": "refused or blocked",
+              "scope": [
+                "markup.bold.refused.i",
+                "constant.language.state.waiting.i",
+                "support.type.proof.none.i",
+                "invalid.illegal.keyword.i",
+                "invalid.illegal.trailing.i"
+              ],
+              "settings": {
+                "foreground": "#CF222E",
+                "fontStyle": "bold"
+              }
+            },
+            {
+              "name": "approved or shipped",
+              "scope": [
+                "markup.bold.approved.i",
+                "constant.language.state.shipped.i"
+              ],
+              "settings": {
+                "foreground": "#1A7F37",
+                "fontStyle": "bold"
+              }
+            },
+            {
+              "name": "machine line",
+              "scope": [
+                "meta.machine.i",
+                "keyword.other.code.machine.i",
+                "keyword.other.proof.machine.i",
+                "keyword.other.state.machine.i",
+                "keyword.other.origin.machine.i",
+                "keyword.other.machine.i",
+                "entity.name.namespace.product.i",
+                "string.unquoted.path.i",
+                "entity.name.function.symbol.i",
+                "string.quoted.double.test-title.i",
+                "support.type.proof.test.i",
+                "support.type.proof.check.i",
+                "support.type.origin.i",
+                "constant.language.none.i",
+                "constant.other.session.i",
+                "keyword.other.location.i",
+                "variable.other.environment.i",
+                "entity.name.tag.database.i",
+                "entity.name.function.record.i",
+                "meta.reason.i"
+              ],
+              "settings": {
+                "foreground": "#6E7781"
+              }
+            },
+            {
+              "name": "date and number",
+              "scope": [
+                "constant.numeric.date.i",
+                "constant.numeric.i",
+                "constant.language.production.i"
+              ],
+              "settings": {
+                "foreground": "#0A3069"
+              }
+            },
+            {
+              "name": "reference",
+              "scope": [
+                "markup.underline.link.reference.pull-request.i",
+                "markup.underline.link.reference.commit.i",
+                "markup.underline.link.reference.release.i"
+              ],
+              "settings": {
+                "foreground": "#0969DA",
+                "fontStyle": "underline"
+              }
+            },
+            {
+              "name": "note",
+              "scope": [
+                "comment.line.note.i",
+                "keyword.other.note.i"
+              ],
+              "settings": {
+                "foreground": "#8C959F",
+                "fontStyle": "italic"
+              }
+            }
+          ]
+        }
+      },
+      "[i]": {
+        "editor.wordWrap": "on",
+        "editor.wrappingIndent": "deepIndent",
+        "editor.tabSize": 2,
+        "editor.insertSpaces": true,
+        "editor.detectIndentation": false,
+        "editor.formatOnType": true
+      }
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/intentional-lang/i.git",
+    "directory": "editors/vscode"
+  },
+  "homepage": "https://github.com/intentional-lang/i#readme",
+  "bugs": {
+    "url": "https://github.com/intentional-lang/i/issues"
+  }
+}

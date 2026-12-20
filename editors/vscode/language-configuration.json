@@ -1,0 +1,10 @@
+{
+  "comments": { "lineComment": "note" },
+  "autoClosingPairs": [{ "open": "\"", "close": "\"" }],
+  "indentationRules": {
+    "increaseIndentPattern": "^\\s*(object|behaviour)\\b",
+    "decreaseIndentPattern": "^(?!)"
+  },
+  "folding": { "offSide": true },
+  "wordPattern": "[\\w./@#:-]+"
+}
