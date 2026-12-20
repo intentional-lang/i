@@ -300,6 +300,9 @@ async function menu(context) {
   const items = running
     ? [{ label: '$(debug-stop) Stop', run: () => stopRun() }]
     : [
+      ...(workspaceRoot() && !fs.existsSync(path.join(workspaceRoot(), 'i', 'CONTEXT.md'))
+        ? [{ label: '$(new-folder) Init', detail: 'add i/ to this project, with the cheat sheet and the hooks', run: () => initProject(context) }]
+        : []),
       { label: '$(play) Compile', detail: 'implement the .i files you changed, then rewrite them into proper i', run: () => start(context, 'compile') },
       { label: '$(debug-step-over) Compile step by step', detail: 'pause before each agent stage', run: () => start(context, 'compile', ['--step']) },
       { label: '$(sync) Sync', detail: 'bring i up to code written without it', run: () => start(context, 'sync') },
@@ -412,6 +415,29 @@ async function showStatus(context) {
   output.show(true);
 }
 
+/** initProject adds i/ to the open folder, then offers to have an agent describe the code that exists. */
+function initProject(context) {
+  const root = workspaceRoot();
+  if (!root) {
+    vscode.window.showWarningMessage('i: open a folder first.');
+    return;
+  }
+  const child = runCompiler(context, ['init'], root);
+  output.clear();
+  child.stderr.on('data', (chunk) => output.append(chunk.toString()));
+  child.on('close', async (code) => {
+    if (code !== 0) {
+      output.show(true);
+      return;
+    }
+    updateStatus();
+    const choice = await vscode.window.showInformationMessage('i: the i/ folder is ready. Have an agent describe the code that exists?', 'Sync', 'Later');
+    if (choice === 'Sync') {
+      start(context, 'sync', ['--all']);
+    }
+  });
+}
+
 async function undo(context) {
   const choice = await vscode.window.showWarningMessage('i: put the code back as it was before the last agent run?', { modal: true }, 'Undo');
   if (choice === 'Undo') {
@@ -452,6 +478,7 @@ function activate(context) {
     }),
     vscode.workspace.onDidSaveTextDocument(() => scheduleCheck(context)),
     vscode.commands.registerCommand('i.status', () => showStatus(context)),
+    vscode.commands.registerCommand('i.init', () => initProject(context)),
     vscode.commands.registerCommand('i.undo', () => undo(context)),
     vscode.commands.registerCommand('i.stop', () => stopRun()),
     vscode.commands.registerCommand('i.pickHarness', () => pickHarness(context)),

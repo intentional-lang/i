@@ -1,16 +1,40 @@
 {
   "name": "i-language",
-  "displayName": "i",
-  "description": "The i language in VS Code: syntax colours, and a Compile button that has an agent of any harness and any model implement the .i files you changed.",
+  "displayName": "i, the intentional language",
+  "description": "Write what your product does in .i files, click Compile, and an agent of any harness and any model changes the code to match.",
   "version": "0.1.0",
-  "publisher": "i-language",
+  "publisher": "intentional-lang",
   "license": "MIT",
+  "icon": "images/icon.png",
+  "galleryBanner": {
+    "color": "#22272E",
+    "theme": "dark"
+  },
+  "keywords": [
+    "i",
+    "intent",
+    "specification",
+    "llm",
+    "agents",
+    "claude",
+    "codex"
+  ],
+  "categories": [
+    "Programming Languages",
+    "Machine Learning"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/intentional-lang/i.git",
+    "directory": "editors/vscode"
+  },
+  "homepage": "https://github.com/intentional-lang/i#readme",
+  "bugs": {
+    "url": "https://github.com/intentional-lang/i/issues"
+  },
   "engines": {
     "vscode": "^1.80.0"
   },
-  "categories": [
-    "Programming Languages"
-  ],
   "main": "./extension.js",
   "activationEvents": [
     "onLanguage:i",
@@ -37,6 +61,11 @@
       }
     ],
     "commands": [
+      {
+        "category": "i",
+        "command": "i.init",
+        "title": "Init"
+      },
       {
         "command": "i.compile",
         "title": "Compile",
@@ -514,14 +543,5 @@
         "editor.formatOnType": true
       }
     }
-  },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/intentional-lang/i.git",
-    "directory": "editors/vscode"
-  },
-  "homepage": "https://github.com/intentional-lang/i#readme",
-  "bugs": {
-    "url": "https://github.com/intentional-lang/i/issues"
   }
 }
