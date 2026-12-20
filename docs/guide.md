@@ -30,7 +30,7 @@ object photo-upload
     because members leave the page when nothing moves
     proof test src/upload/upload.test.ts "shows the photo before the upload ends"
     state merged albums#41 2026-12-10
-    origin session 7b2e91c0 2026-12-09
+    origin session claude 7b2e91c0 2026-12-09
 
   behaviour too-large-photo
     when a member drops a photo larger than max-size
