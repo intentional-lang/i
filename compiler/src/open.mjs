@@ -118,10 +118,16 @@ export function renderOpen(questions, pending = []) {
   }
   out.push('');
   for (const q of questions) {
-    const answer = q.answer ?? pending.find((p) => sameQuestion(q, p))?.answer;
+    const typed = pending.find((p) => sameQuestion(q, p))?.answer;
     const block = q.block && !q.block.startsWith('object ') ? `, ${q.block}` : '';
-    // An empty answer line under each question waits for the person to fill it.
-    out.push(`decision ${q.text}`, answer ? `  answer: ${answer}` : '  answer:');
+    out.push(`decision ${q.text}`);
+    if (typed || !q.answer) {
+      // An answer line here holds only what was typed here; an empty one waits for the person.
+      out.push(typed ? `  answer: ${typed}` : '  answer:');
+    } else {
+      // An answer written in the object's file stays there, so this list never holds a copy of it.
+      out.push(`  note answered in its file: ${q.answer}; the next compile applies it`);
+    }
     out.push(`  note ${q.object}${block}, ${q.file}:${q.line}`, '');
   }
   return out.join('\n');

@@ -204,3 +204,15 @@ test('an answer written without its colon is reported', () => {
   edit(root, 'i/objects/shop/cart.i', (s) => s.replace('  value MAX_ITEMS', '  decision 2026-12-20 owner: open, which currency\n    answer euros\n  value MAX_ITEMS'));
   assert.match(formatProblems(checkModule(loadModule(root)).problems), /the answer keyword takes a colon/);
 });
+
+test('an answer written in the object file is not copied into i/open.i, so a settled question leaves nothing behind', () => {
+  const root = makeShop();
+  edit(root, 'i/objects/shop/cart.i', (s) => s.replace('  value MAX_ITEMS', '  decision 2026-12-20 owner: open, which currency\n    answer: euros\n  value MAX_ITEMS'));
+  const module = loadModule(root);
+  assert.equal(writeOpen(module).waiting, 0);
+  assert.match(read(root, 'i/open.i'), /which currency\n  note answered in its file: euros; the next compile applies it\n  note cart/);
+  assert.deepEqual(writeOpen(module, { apply: true }).missed, []);
+  edit(root, 'i/objects/shop/cart.i', (s) => s.replace('owner: open, which currency\n    answer: euros', 'owner: prices are in euros'));
+  writeOpen(module);
+  assert.doesNotMatch(read(root, 'i/open.i'), /currency|no longer/);
+});
