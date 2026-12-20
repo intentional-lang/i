@@ -1,4 +1,4 @@
-#!/bin/zsh
+#!/usr/bin/env bash
 # Builds the npm package `intentional-lang`, then publishes it unless npm already has this
 # version. Run by hand for the first release, after `npm login`: npm asks for the account's
 # second factor in the browser. Later releases run from .github/workflows/release.yml, which
